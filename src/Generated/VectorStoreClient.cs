@@ -45,7 +45,7 @@ namespace OpenAI.VectorStores
                 options);
         }
 
-        public virtual CollectionResult<VectorStore> GetVectorStores(VectorStoreCollectionOptions options = default, CancellationToken cancellationToken = default)
+        internal virtual CollectionResult<VectorStore> GetVectorStores(VectorStoreCollectionOptions options = default, CancellationToken cancellationToken = default)
         {
             return new VectorStoreClientGetVectorStoresCollectionResultOfT(
                 this,
@@ -56,7 +56,7 @@ namespace OpenAI.VectorStores
                 cancellationToken.ToRequestOptions());
         }
 
-        public virtual AsyncCollectionResult<VectorStore> GetVectorStoresAsync(VectorStoreCollectionOptions options = default, CancellationToken cancellationToken = default)
+        internal virtual AsyncCollectionResult<VectorStore> GetVectorStoresAsync(VectorStoreCollectionOptions options = default, CancellationToken cancellationToken = default)
         {
             return new VectorStoreClientGetVectorStoresAsyncCollectionResultOfT(
                 this,
@@ -221,11 +221,8 @@ namespace OpenAI.VectorStores
                 options);
         }
 
-        public virtual CollectionResult<VectorStoreFile> GetVectorStoreFilesInBatch(string vectorStoreId, string batchId, VectorStoreFileCollectionOptions options = default, CancellationToken cancellationToken = default)
+        internal virtual CollectionResult<VectorStoreFile> GetVectorStoreFilesInBatch(string vectorStoreId, string batchId, VectorStoreFileCollectionOptions options = default, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(vectorStoreId, nameof(vectorStoreId));
-            Argument.AssertNotNullOrEmpty(batchId, nameof(batchId));
-
             return new VectorStoreClientGetVectorStoreFilesInBatchCollectionResultOfT(
                 this,
                 vectorStoreId,
@@ -238,11 +235,8 @@ namespace OpenAI.VectorStores
                 cancellationToken.ToRequestOptions());
         }
 
-        public virtual AsyncCollectionResult<VectorStoreFile> GetVectorStoreFilesInBatchAsync(string vectorStoreId, string batchId, VectorStoreFileCollectionOptions options = default, CancellationToken cancellationToken = default)
+        internal virtual AsyncCollectionResult<VectorStoreFile> GetVectorStoreFilesInBatchAsync(string vectorStoreId, string batchId, VectorStoreFileCollectionOptions options = default, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(vectorStoreId, nameof(vectorStoreId));
-            Argument.AssertNotNullOrEmpty(batchId, nameof(batchId));
-
             return new VectorStoreClientGetVectorStoreFilesInBatchAsyncCollectionResultOfT(
                 this,
                 vectorStoreId,
@@ -285,10 +279,8 @@ namespace OpenAI.VectorStores
                 options);
         }
 
-        public virtual CollectionResult<VectorStoreFile> GetVectorStoreFiles(string vectorStoreId, VectorStoreFileCollectionOptions options = default, CancellationToken cancellationToken = default)
+        internal virtual CollectionResult<VectorStoreFile> GetVectorStoreFiles(string vectorStoreId, VectorStoreFileCollectionOptions options = default, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(vectorStoreId, nameof(vectorStoreId));
-
             return new VectorStoreClientGetVectorStoreFilesCollectionResultOfT(
                 this,
                 vectorStoreId,
@@ -300,10 +292,8 @@ namespace OpenAI.VectorStores
                 cancellationToken.ToRequestOptions());
         }
 
-        public virtual AsyncCollectionResult<VectorStoreFile> GetVectorStoreFilesAsync(string vectorStoreId, VectorStoreFileCollectionOptions options = default, CancellationToken cancellationToken = default)
+        internal virtual AsyncCollectionResult<VectorStoreFile> GetVectorStoreFilesAsync(string vectorStoreId, VectorStoreFileCollectionOptions options = default, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNullOrEmpty(vectorStoreId, nameof(vectorStoreId));
-
             return new VectorStoreClientGetVectorStoreFilesAsyncCollectionResultOfT(
                 this,
                 vectorStoreId,
